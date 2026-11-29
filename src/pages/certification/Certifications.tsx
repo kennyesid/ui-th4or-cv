@@ -87,7 +87,7 @@ const Certifications: React.FC<CertificationsProps> = ({ language }) => {
                     "sort_order",
                     true
                 );
-                console.log('data::', JSON.stringify(rows));
+                // console.log('data::', JSON.stringify(rows));
                 if (isMounted) {
                     setCategoriesWithCerts(rows);
                 }
@@ -171,7 +171,7 @@ const Certifications: React.FC<CertificationsProps> = ({ language }) => {
         }
 
         // Por defecto ("all"): últimos 8 certificados según issued_at
-        console.log('review:: ', JSON.stringify(allCertificationsSorted.slice(0, LATEST_LIMIT))) // 318
+        // console.log('review:: ', JSON.stringify(allCertificationsSorted.slice(0, LATEST_LIMIT))) // 318
         return allCertificationsSorted.slice(0, LATEST_LIMIT);
     }, [allCertificationsSorted, filterMode, selectedCategoryId, selectedBranch]);
 
@@ -259,16 +259,36 @@ const Certifications: React.FC<CertificationsProps> = ({ language }) => {
                     </button>
 
                     {categoriesWithCerts.map((cat) => (
+                        // <button
+                        //     key={cat.id}
+                        //     type="button"
+                        //     onClick={() => handleSelectCategory(cat.id)}
+                        //     className={`cert-filter-btn ${filterMode === "category" && selectedCategoryId === cat.id
+                        //         ? "is-active"
+                        //         : ""
+                        //         }`}
+                        // >
+                        //     {cat.name}
+                        // </button>
                         <button
                             key={cat.id}
                             type="button"
+                            aria-label={cat.name}
+                            title={cat.name}
                             onClick={() => handleSelectCategory(cat.id)}
-                            className={`cert-filter-btn ${filterMode === "category" && selectedCategoryId === cat.id
+                            className={`cert-filter-btn cert-filter-btn--logo-only ${filterMode === "category" && selectedCategoryId === cat.id
                                 ? "is-active"
                                 : ""
                                 }`}
                         >
-                            {cat.name}
+                            <span className="cert-filter-name">{cat.name}</span>
+                            {cat.image_logo && (
+                                <img
+                                    src={cat.image_logo}
+                                    alt={cat.name}
+                                    className={`cert-filter-logo`}
+                                />
+                            )}
                         </button>
                     ))}
 
@@ -324,20 +344,9 @@ const Certifications: React.FC<CertificationsProps> = ({ language }) => {
                                         className="cert-card-bg-img"
                                     />
                                 )}
-                                {/* <div className="cert-card-top">
-                                    <span className="cert-badge cert-badge-category">
-                                        {cert.categoryName}
-                                    </span>
-                                    <span className="cert-badge cert-badge-branch">
-                                        {cert.branch}
-                                    </span>
-                                </div> */}
 
                                 <h3 className="cert-card-title">{cert.title}</h3>
                                 <br />
-                                {/* <div className="cert-meta">
-                                    <span>{formatDate(cert.issued_at)}</span>
-                                </div> */}
 
                                 {
                                     cert.skills && cert.skills.length > 0 && (

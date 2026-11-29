@@ -15,6 +15,7 @@ import "../styles/App.css";
 import "../styles/index.css";
 import Loading from "../pages/loading/Loading";
 import Certifications from "../pages/certification/Certifications";
+import ServicesTwo from "../pages/services/ServicesTwo";
 
 function App(): JSX.Element {
   const [languageDb, setLanguageDb] =
@@ -151,7 +152,8 @@ function App(): JSX.Element {
           <Education language={language} />
         </section>
         <section className="services" id="services">
-          <Services language={language} />
+          {/* <Services language={language} /> */}
+          <ServicesTwo language={language} />
         </section>
         <section className="certifications" id="certifications">
           <Certifications language={language} />
