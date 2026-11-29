@@ -32,11 +32,11 @@ const dataInformation: DataInformation = {
     },
     job: {
       jobConsultorFreelance: {
-        jobTitle: "Consultor Externo - Freelance",
-        one: "SAVI: Modifiqué módulos existentes y agregué nuevos para mejorar visualización y reportes. Implementé envío de WhatsApp y recordatorios automáticos por solicitud.",
-        two: "SAVI: Desarrollé e integré un chatbot como iniciativa propia, facilitando búsquedas rápidas y acceso ágil a la información del sistema.",
-        three: "SILOG: Modifiqué módulos existentes y agregué nuevos para optimizar visualización y generación de reportes a solicitud del cliente.",
-        for: ""
+        jobTitle: "Desarrollador Fullstack - Freelance",
+        one: "La Cocina de Yhosua: Creé una app web para gestionar ventas, inventario y panel de control. Usé Next.js, TypeScript, .NET 8 y SQL Server.",
+        two: "Thiara Arte Dental: Desarrollé un sistema de citas con calendario interactivo y recordatorios por WhatsApp. Hecho con Next.js, Node.js, PostgreSQL y Docker.",
+        three: "CapyWaffles: Construí una tienda online (E-commerce) con login de Google, carrito de compras, chatbot y avisos por correo/WhatsApp. Usé React, Vite y TypeScript.",
+        for: "Sabor a Leña (BI): Creé un dashboard con Power BI para ver ventas diarias, inventario y reportes en tiempo real. Usé PostgreSQL y DAX."
       },
       jobGanadero: {
         jobTitle: "Desarrollador de Software",
@@ -101,11 +101,11 @@ const dataInformation: DataInformation = {
     },
     job: {
       jobConsultorFreelance: {
-        jobTitle: "External Consultant - Software Development",
-        one: "SAVI: Modified existing modules and added new ones to improve visualization and reports. Implemented WhatsApp messaging and automatic reminders per request.",
-        two: "SAVI: Developed and integrated a chatbot on my own initiative, enabling quick searches and agile access to system information.",
-        three: "SILOG: Modified existing modules and added new ones to optimize visualization and report generation upon client request.",
-        for: ""
+        jobTitle: "Fullstack Developer - Freelance",
+        one: "La Cocina de Yhosua: Built a web app to manage sales, inventory, and a control panel. Used Next.js, TypeScript, .NET 8, and SQL Server.",
+        two: "Thiara Arte Dental: Created an appointment system with a calendar and WhatsApp reminders. Built with Next.js, Node.js, PostgreSQL, and Docker.",
+        three: "CapyWaffles: Made an online store with Google login, shopping cart, chatbot, and email/WhatsApp alerts. Used React, Vite and TypeScript.",
+        for: "Sabor a Leña (BI): Made a dashboard with Power BI to see daily sales, inventory, and real-time reports. Used PostgreSQL and DAX."
       },
       jobGanadero: {
         jobTitle: "Software Developer",

@@ -1,6 +1,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { DatabaseService } from "../../lib/database/databaseService";
+import ProjectAccessModal from "../../shared/components/modal/ProjectAccessModalProps";
 
 export interface ServicePerformedEntity {
   id: number;
@@ -36,6 +37,8 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
   const [services, setServices] = useState<ServicePerformedEntity[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
+  const [selectedProjectName, setSelectedProjectName] = useState("");
 
   // Imagen seleccionada por proyecto.
   const [selectedImages, setSelectedImages] = useState<
@@ -80,6 +83,12 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
       isMounted = false;
     };
   }, [isSpanish]);
+
+  const handleExploreProject = (projectName: string) => {
+    console.log('asd');
+    setSelectedProjectName(projectName);
+    setIsAccessModalOpen(true);
+  };
 
   // Solo proyectos activos, ordenados según sort_order.
   const visibleServices = useMemo(() => {
@@ -180,17 +189,39 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
                     ))}
                   </div>
 
-                  <div className="service-project-footer">
-                    <span>
-                      {isSpanish
-                        ? "EXPLORAR PROYECTO"
-                        : "EXPLORE PROJECT"}
-                    </span>
 
-                    <span className="service-project-arrow">
-                      ↗
-                    </span>
+                  <div className="service-project-footer">
+                    <button
+                      type="button"
+                      onClick={() => handleExploreProject(service.name)}
+                      className="service-project-link-btn"
+                    >
+                      <span>
+                        {isSpanish ? "EXPLORAR PROYECTO" : "EXPLORE PROJECT"}
+                      </span>
+                    </button>
                   </div>
+
+
+                  {/* <div className="service-project-footer">
+                    {service.link_url?.trim() ? (
+                      <a
+                        href={service.link_url.trim()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="service-project-link-btn"
+                      >
+                        <span>
+                          {isSpanish ? "EXPLORAR PROYECTO" : "EXPLORE PROJECT"}
+                        </span>
+
+                      </a>
+                    ) : (
+                      <span className="service-project-no-link">
+                        {isSpanish ? "SIN ENLACE" : "NO LINK"}
+                      </span>
+                    )}
+                  </div> */}
                 </div>
 
                 <div className="service-project-gallery">
@@ -257,9 +288,15 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
               </article>
             );
           })}
-
         </div>
       )}
+      <ProjectAccessModal
+        isOpen={isAccessModalOpen}
+        onClose={() => setIsAccessModalOpen(false)}
+        projectName={selectedProjectName}
+        cvUrl="/documents/curriculum-vitae.pdf"
+        isSpanish={isSpanish}
+      />
     </div>
   );
 };

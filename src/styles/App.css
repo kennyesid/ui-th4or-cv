@@ -3412,9 +3412,9 @@ span {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 35px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    
+    padding-top: 10px;
+    /* border-top: 1px solid rgba(255, 255, 255, 0.12); */
     color: #91a9b8;
     font-size: 10px;
     font-weight: 700;
@@ -3640,3 +3640,28 @@ span {
 
 /* FIN SECCION SERVICES VERSION II */
 
+
+.service-project-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.6rem;
+  background: var(--main-color, #9cd2d3);
+  color: var(--main-color-blue) !important;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.service-project-link-btn span{
+  color: var(--main-color-blue) !important;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: medium;
+}
+
+.service-project-link-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
