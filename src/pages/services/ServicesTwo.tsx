@@ -39,6 +39,7 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
   const [selectedProjectName, setSelectedProjectName] = useState("");
+  const [linkUrlToSend, setlinkUrlToSend] = useState<string | null>(null);
 
   // Imagen seleccionada por proyecto.
   const [selectedImages, setSelectedImages] = useState<
@@ -55,7 +56,7 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
       try {
         // Utiliza aquí el método de consulta general de tu DatabaseService.
         const rows = await servicesService.getAll();
-        console.log('data:::::', JSON.stringify(rows));
+        // console.log('data:::::', JSON.stringify(rows));
 
         if (isMounted) {
           setServices(rows);
@@ -84,8 +85,10 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
     };
   }, [isSpanish]);
 
-  const handleExploreProject = (projectName: string) => {
-    console.log('asd');
+  const handleExploreProject = (projectName: string, projectRootUrl: string) => {
+    console.log('review::::', projectRootUrl);
+
+    setlinkUrlToSend(projectRootUrl ? projectRootUrl : null);
     setSelectedProjectName(projectName);
     setIsAccessModalOpen(true);
   };
@@ -193,7 +196,7 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
                   <div className="service-project-footer">
                     <button
                       type="button"
-                      onClick={() => handleExploreProject(service.name)}
+                      onClick={() => handleExploreProject(service.name, service.link_url)}
                       className="service-project-link-btn"
                     >
                       <span>
@@ -294,7 +297,7 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
         isOpen={isAccessModalOpen}
         onClose={() => setIsAccessModalOpen(false)}
         projectName={selectedProjectName}
-        cvUrl="/documents/curriculum-vitae.pdf"
+        cvUrl={linkUrlToSend}
         isSpanish={isSpanish}
       />
     </div>
