@@ -11,6 +11,12 @@ export interface ServicePerformedEntity {
   skills: string[];
   sort_order: number;
   link_url: string;
+
+  column_name_left: string;
+  column_value_left: string[];
+  column_name_right: string;
+  column_value_right: string[];
+
   created_at: string;
   updated_at: string;
   state: boolean | null;
@@ -56,7 +62,7 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
       try {
         // Utiliza aquí el método de consulta general de tu DatabaseService.
         const rows = await servicesService.getAll();
-        // console.log('data:::::', JSON.stringify(rows));
+        console.log('data:::::', JSON.stringify(rows));
 
         if (isMounted) {
           setServices(rows);
@@ -86,7 +92,6 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
   }, [isSpanish]);
 
   const handleExploreProject = (projectName: string, projectRootUrl: string) => {
-    console.log('review::::', projectRootUrl);
 
     setlinkUrlToSend(projectRootUrl ? projectRootUrl : null);
     setSelectedProjectName(projectName);
@@ -184,6 +189,41 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
                     {service.description}
                   </p>
 
+                  {(service.column_name_left && service.column_value_left && service.column_value_left.length > 0) ||
+                    (service.column_name_right && service.column_value_right && service.column_value_right.length > 0) ? (
+                    <div className="service-project-columns">
+                      {service.column_name_left &&
+                        service.column_value_left &&
+                        service.column_value_left.length > 0 && (
+                          <div className="service-project-col">
+                            <h4 className="service-project-col-title">
+                              {service.column_name_left}
+                            </h4>
+                            <ul className="service-project-col-list">
+                              {service.column_value_left.map((item, idx) => (
+                                <li key={`${service.id}-left-${idx}`}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                      {service.column_name_right &&
+                        service.column_value_right &&
+                        service.column_value_right.length > 0 && (
+                          <div className="service-project-col">
+                            <h4 className="service-project-col-title">
+                              {service.column_name_right}
+                            </h4>
+                            <ul className="service-project-col-list">
+                              {service.column_value_right.map((item, idx) => (
+                                <li key={`${service.id}-right-${idx}`}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                    </div>
+                  ) : null}
+
                   <div className="service-project-skills">
                     {service.skills?.map((skill) => (
                       <span key={`${service.id}-${skill}`} className="class-button-white ">
@@ -204,27 +244,6 @@ const ServicesTwo: React.FC<ServicesProps> = ({ language }) => {
                       </span>
                     </button>
                   </div>
-
-
-                  {/* <div className="service-project-footer">
-                    {service.link_url?.trim() ? (
-                      <a
-                        href={service.link_url.trim()}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="service-project-link-btn"
-                      >
-                        <span>
-                          {isSpanish ? "EXPLORAR PROYECTO" : "EXPLORE PROJECT"}
-                        </span>
-
-                      </a>
-                    ) : (
-                      <span className="service-project-no-link">
-                        {isSpanish ? "SIN ENLACE" : "NO LINK"}
-                      </span>
-                    )}
-                  </div> */}
                 </div>
 
                 <div className="service-project-gallery">
