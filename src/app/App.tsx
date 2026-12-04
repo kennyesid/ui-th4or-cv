@@ -140,7 +140,6 @@ function App(): JSX.Element {
             className="download-cv"
             title={language.downloadCV}
           >
-            {/* <i className="bx bx-download"></i> */}
             {language.downloadCV}
           </a>
 

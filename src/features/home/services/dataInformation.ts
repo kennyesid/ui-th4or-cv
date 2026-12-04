@@ -4,7 +4,7 @@ const dataInformation: DataInformation = {
   spanish: {
     language: "Español",
     downloadCV: "Descargar CV",
-    click: "tocame",
+    click: "Cambiar English",
     navbar: {
       home: "Inicio",
       job: "Trabajo",
@@ -73,7 +73,7 @@ const dataInformation: DataInformation = {
   english: {
     downloadCV: "Download CV",
     language: "English",
-    click: "touch me",
+    click: "Change Spanish",
     navbar: {
       home: "Home",
       job: "Job",

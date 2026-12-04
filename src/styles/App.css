@@ -1136,10 +1136,12 @@ span {
   } */
 
   .header {
-    padding: 2rem 12% 4rem;
+    /* padding: 2rem 12% 4rem; */
+    padding: 1.6rem 5%;
   }
   .header a {
-    font-size: 2.2rem;
+    /* font-size: 2.2rem; */
+    font-size: 2rem;
   }
 }
 
