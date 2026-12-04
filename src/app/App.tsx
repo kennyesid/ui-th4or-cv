@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import dataInformation from "../features/home/services/dataInformation";
 
@@ -16,6 +16,7 @@ import "../styles/index.css";
 import Loading from "../pages/loading/Loading";
 import Certifications from "../pages/certification/Certifications";
 import ServicesTwo from "../pages/services/ServicesTwo";
+import { trackPageVisit } from "../services/visitTracker";
 
 function App(): JSX.Element {
   const [languageDb, setLanguageDb] =
@@ -28,6 +29,8 @@ function App(): JSX.Element {
 
   let selections = document.querySelectorAll("section");
   let navLinks = document.querySelectorAll("header nav a");
+
+  const hasTrackedVisit = useRef(false);
 
   // const apiWhatsapp = process.env.VITE_API_API_WHATSAPP;
 
@@ -54,9 +57,17 @@ function App(): JSX.Element {
   useEffect(() => {
     setLanguageDb(dataInformation);
     setLanguage(dataInformation.english);
-    setTimeout(() => {
+
+    if (!hasTrackedVisit.current) {
+      hasTrackedVisit.current = true;
+      void trackPageVisit();
+    }
+
+    const timer = setTimeout(() => {
       setloading(false);
     }, 4000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   function redirectPageWhatsapp(event: { preventDefault: () => void }) {
